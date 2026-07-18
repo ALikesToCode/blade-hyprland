@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+config_home=${XDG_CONFIG_HOME:-$HOME/.config}
+config=${BLADE_HYPRLAND_CONFIG:-$config_home/blade-hyprland/hyprland.conf}
+runtime_dir="$HOME/.local/lib/blade-hyprland"
+
+if [[ ! -r "$config" ]]; then
+    printf 'Blade Hyprland configuration is missing: %s\n' "$config" >&2
+    exit 1
+fi
+
+export XDG_CURRENT_DESKTOP=Hyprland
+export XDG_SESSION_DESKTOP=Hyprland
+export XDG_SESSION_TYPE=wayland
+export QT_QPA_PLATFORM='wayland;xcb'
+export GDK_BACKEND='wayland,x11,*'
+export SDL_VIDEODRIVER=wayland
+export CLUTTER_BACKEND=wayland
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+
+if [[ -x "$runtime_dir/gpu-order.sh" ]]; then
+    gpu_order=$("$runtime_dir/gpu-order.sh")
+    if [[ -n "$gpu_order" ]]; then
+        export AQ_DRM_DEVICES=$gpu_order
+    fi
+fi
+
+if [[ -e /sys/module/nvidia ]]; then
+    export __GLX_VENDOR_LIBRARY_NAME=nvidia
+    export LIBVA_DRIVER_NAME=nvidia
+    export NVD_BACKEND=direct
+fi
+
+if command -v dbus-update-activation-environment >/dev/null; then
+    dbus-update-activation-environment --systemd \
+        XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE \
+        QT_QPA_PLATFORM GDK_BACKEND ELECTRON_OZONE_PLATFORM_HINT \
+        AQ_DRM_DEVICES __GLX_VENDOR_LIBRARY_NAME LIBVA_DRIVER_NAME NVD_BACKEND || true
+fi
+
+exec /usr/bin/Hyprland --config "$config"

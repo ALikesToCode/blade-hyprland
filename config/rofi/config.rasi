@@ -1,0 +1,9 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    display-drun: "Apps";
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+@theme "blade.rasi"
+

@@ -1,0 +1,33 @@
+@define-color background #070b11;
+@define-color surface #0c121b;
+@define-color elevated #111a26;
+@define-color border #203247;
+@define-color text #e6f0f7;
+@define-color muted #8fa2b5;
+@define-color blue #38bdf8;
+@define-color green #34d399;
+@define-color danger #fb7185;
+
+* { font-family: "Noto Sans", sans-serif; color: @text; }
+.control-center {
+  background: alpha(@background, 0.97);
+  border: 1px solid @border;
+  border-radius: 18px;
+  padding: 10px;
+}
+.notification-row { outline: none; }
+.notification {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: 14px;
+  margin: 6px;
+  padding: 8px;
+}
+.notification:hover { border-color: @blue; background: @elevated; }
+.critical { border-color: @danger; }
+.summary { font-weight: 700; }
+.body { color: @muted; }
+.widget-title { font-size: 18px; font-weight: 800; color: @blue; margin: 10px; }
+.widget-dnd { background: @surface; border-radius: 12px; margin: 6px; padding: 8px; }
+.widget-dnd > switch:checked { background: @green; }
+

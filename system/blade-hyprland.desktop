@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Blade Hyprland
+Comment=Artix dark Hyprland session with blue and green accents
+Exec=/usr/local/bin/blade-hyprland-session
+TryExec=/usr/bin/Hyprland
+Type=Application
+DesktopNames=Hyprland
+

@@ -1,0 +1,44 @@
+# Hyprland session and portals
+hyprland
+xdg-desktop-portal-hyprland
+xorg-xwayland
+
+# Blade's RTX 5090 Open Kernel Module stack
+nvidia-open-dkms
+nvidia-utils
+lib32-nvidia-utils
+libva-nvidia-driver
+nvidia-prime
+linux-zen-headers
+
+# Shell, launcher, wallpaper, lock, idle, and notifications
+quickshell
+waybar
+rofi
+hyprpaper
+hypridle
+hyprlock
+swaync
+
+# Desktop integration
+polkit-kde-agent
+network-manager-applet
+blueman
+pavucontrol
+qt5-wayland
+qt6-wayland
+xdg-desktop-portal-gtk
+
+# Shell features and capture tools
+wl-clipboard
+cliphist
+grim
+slurp
+swappy
+playerctl
+brightnessctl
+inotify-tools
+libnotify
+jq
+socat
+ripgrep
