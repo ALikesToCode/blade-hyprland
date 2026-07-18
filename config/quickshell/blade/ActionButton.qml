@@ -50,4 +50,3 @@ Rectangle {
         onClicked: root.clicked()
     }
 }
-

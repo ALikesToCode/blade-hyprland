@@ -22,4 +22,3 @@ while IFS=$'\t' read -r name width height; do
     hyprctl hyprpaper preload "$wallpaper" >/dev/null 2>&1 || true
     hyprctl hyprpaper wallpaper "$name,$wallpaper" >/dev/null 2>&1 || true
 done < <(jq -r '.[] | [.name, .width, .height] | @tsv' <<<"$monitors")
-

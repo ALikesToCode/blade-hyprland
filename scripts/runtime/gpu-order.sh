@@ -28,4 +28,3 @@ if ((${#order[@]})); then
     done
     printf '\n'
 fi
-

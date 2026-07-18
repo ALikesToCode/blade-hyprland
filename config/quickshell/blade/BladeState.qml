@@ -72,4 +72,3 @@ Item {
         onTriggered: root.refresh()
     }
 }
-

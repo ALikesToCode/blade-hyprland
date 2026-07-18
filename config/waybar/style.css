@@ -24,4 +24,3 @@ window#waybar {
 #mpris, #memory, #network, #battery { color: #34d399; }
 #clock, #cpu, #custom-gpu, #bluetooth, #pulseaudio, #custom-notifications { color: #38bdf8; }
 #window { color: #8fa2b5; }
-

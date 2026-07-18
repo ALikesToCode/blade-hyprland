@@ -14,4 +14,3 @@ QtObject {
     readonly property color yellow: "#fbbf24"
     readonly property color danger: "#fb7185"
 }
-

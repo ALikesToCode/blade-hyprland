@@ -39,4 +39,3 @@ wl-paste --type image --watch cliphist store >>"$log_dir/clipboard-image.log" 2>
 
 "$runtime_home/apply-wallpapers.sh" >>"$log_dir/wallpaper.log" 2>&1 &
 "$runtime_home/shell-supervisor.sh" >>"$log_dir/shell.log" 2>&1 &
-

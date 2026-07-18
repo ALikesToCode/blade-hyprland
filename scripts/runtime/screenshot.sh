@@ -7,4 +7,3 @@ geometry=$(slurp) || exit 0
 file="$directory/$(date +%Y-%m-%d_%H-%M-%S).png"
 grim -g "$geometry" "$file"
 swappy -f "$file"
-
