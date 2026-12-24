@@ -68,3 +68,7 @@ To inspect the setup without changing it:
 ```
 
 The hybrid-GPU decisions are documented in [docs/NVIDIA.md](docs/NVIDIA.md).
+
+## License
+
+Source-available, not open source: free for noncommercial use, no AI training, and no rights for Anthropic, OpenAI, Google or Meta. See [LICENSE](LICENSE). Versions published before this change stay under the MIT License.
